@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#118 REST API — Intermediate</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header>
+<svg width="58" height="58" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#171d24" stroke="#2ea86a" stroke-width="3"/><path d="M18 22h20M18 32h28M18 42h14" stroke="#2ea86a" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="42" r="5" fill="#e0a32e"/></svg>
+<div><span class="badge">#118 · Intermediate</span><h1>REST API</h1><div>Mock REST engine running entirely in your browser.</div></div>
+</header>
+<main>
+<p class="note"><b>Mock / simulated API:</b> no server, no network. Requests are handled by an in-browser engine over localStorage data, returning realistic status codes and JSON.</p>
+<section class="panel"><h2>Request</h2>
+<div class="row">
+<select id="method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select>
+<input id="path" value="/api/users" aria-label="Path">
+<button id="send">Send</button>
+</div>
+<p style="font-size:13px">Try: <code>/api/users</code> · <code>/api/users/1</code> · <code>/api/products</code> · <code>/api/users?role=admin</code></p>
+<label>JSON body (POST/PUT/PATCH)<textarea id="body">{"name":"New User","email":"new@example.com","role":"user"}</textarea></label>
+<div class="row" style="margin-top:10px"><button class="ghost" id="reset">Reset seed data</button></div>
+<h2 style="margin-top:22px">Request log</h2><div class="log" id="log"><div>No requests yet.</div></div>
+</section>
+<section class="panel"><h2>Response</h2>
+<div class="status" id="status">—</div><div id="meta" style="font-size:13px"></div>
+<pre id="out">Send a request to see the JSON response here.</pre>
+</section>
+<section class="panel" style="grid-column:1/-1"><h2>API documentation (mock)</h2>
+<table><tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Success</th></tr>
+<tr><td class="m GET">GET</td><td>/api/users · /api/products</td><td>List all (supports ?field=value filter)</td><td>200</td></tr>
+<tr><td class="m GET">GET</td><td>/api/users/{id}</td><td>Get one by id</td><td>200 / 404</td></tr>
+<tr><td class="m POST">POST</td><td>/api/users</td><td>Create (JSON body; name required for users, title+price for products)</td><td>201 / 400</td></tr>
+<tr><td class="m PUT">PUT</td><td>/api/users/{id}</td><td>Replace whole record</td><td>200 / 404</td></tr>
+<tr><td class="m PATCH">PATCH</td><td>/api/users/{id}</td><td>Merge fields</td><td>200 / 404</td></tr>
+<tr><td class="m DELETE">DELETE</td><td>/api/users/{id}</td><td>Delete record</td><td>204 / 404</td></tr>
+</table></section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
